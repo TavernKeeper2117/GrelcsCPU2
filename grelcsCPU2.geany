@@ -1,0 +1,51 @@
+[editor]
+line_wrapping=false
+line_break_column=72
+auto_continue_multiline=true
+
+[file_prefs]
+final_new_line=false
+ensure_convert_new_lines=false
+strip_trailing_spaces=false
+replace_tabs=false
+
+[indentation]
+indent_width=4
+indent_type=1
+indent_hard_tab_width=8
+detect_indent=false
+detect_indent_width=false
+indent_mode=2
+
+[project]
+name=grelcsCPU2
+base_path=/home/tavernkeeper/grelcsCPU2
+description=I see you decided to use Geany. That means you can easily assemble code right from your IDE!
+file_patterns=
+
+[long line marker]
+long_line_behaviour=1
+long_line_column=72
+
+[files]
+current_page=5
+FILE_NAME_0=0;None;0;EUTF-8;1;1;0;%2Fhome%2Ftavernkeeper%2FgrelcsCPU2%2FgrelcsCPU2instructionset.txt;0;4
+FILE_NAME_1=152;ASM;0;EUTF-8;1;1;0;%2Fhome%2Ftavernkeeper%2FgrelcsCPU2%2Fcode2test.asm;0;4
+FILE_NAME_2=5013;ASM;0;EUTF-8;1;1;0;%2Fhome%2Ftavernkeeper%2FgrelcsCPU2%2Fcode2bf.asm;0;4
+FILE_NAME_3=448;ASM;0;EUTF-8;1;1;0;%2Fhome%2Ftavernkeeper%2FgrelcsCPU2%2Fcode2.asm;0;4
+FILE_NAME_4=311;Markdown;0;EUTF-8;1;1;0;%2Fhome%2Ftavernkeeper%2FgrelcsCPU2%2Freadme.md;0;4
+
+[VTE]
+last_dir=/home/tavernkeeper
+
+[build-menu]
+EX_00_LB=_Execute
+EX_00_CM=python3 grelcsCPU2.py mem.bin debug.dat
+EX_00_WD=
+ASMFT_00_LB=_Compile
+ASMFT_00_CM=python3 grelcsCPU2assembler.py "%f" mem.bin debug.dat 
+ASMFT_00_WD=
+filetypes=ASM;
+EX_01_LB=Execute with debug
+EX_01_CM=python3 grelcsCPU2.py mem.bin debug.dat --asmdebug
+EX_01_WD=

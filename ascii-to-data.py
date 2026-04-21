@@ -1,2 +1,2 @@
 for char in input():
-    print("var data " + str(ord(char)))
+    print("var data " + str(ord(char)) + " ; " + char)

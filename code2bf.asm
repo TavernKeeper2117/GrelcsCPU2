@@ -8,6 +8,7 @@ var . 46
 var , 44
 var [ 91
 var ] 93
+var zero 0
 
 var pointer0 0
 var pointer1 0
@@ -83,6 +84,11 @@ label loop
 	ldb ] ; test for [
 	cmp
 	jmpanz do]
+	
+	lda inst
+	ldb zero ; test for [
+	cmp
+	jmpanz end
 
 label loopend
 	
@@ -400,3 +406,6 @@ var data 0 ; end of program
 array 128
 label array
 array 128
+
+label end
+	jmp end

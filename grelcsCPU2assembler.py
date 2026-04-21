@@ -1,10 +1,31 @@
-memory = []
+import sys
+import pickle
 
-file = open("code2bf.asm", encoding="utf-8")
 
-code = file.read()
+filepath = "code2bf.asm"
+outfile = "mem.bin"
+debug = "debug.dat"
 
-file.close()
+try:
+    filepath = sys.argv[1]
+except IndexError:
+    print("no input file specified!!!!!!!!!!!!!!!!!!!!!")
+
+try:
+    outfile = sys.argv[2]
+except IndexError:
+    print("no output file specified!!!!!!!!!!!!!!!!!!!!!")
+
+try:
+    debug = sys.argv[3]
+except IndexError:
+    print("no debug file specified!!!!!!!!!!!!!!!!!!!!!")
+
+inputfile = open(filepath, encoding="utf-8")
+
+code = inputfile.read()
+
+inputfile.close()
 
 word = 256
 
@@ -12,9 +33,8 @@ output = []
 outputasm = []
 
 varss = []
-#labels = []
 
-def var(var):
+def var(var): # don't worry about why there are 2 of the same function...
     global varss
     global word
     for varl in varss:
@@ -44,13 +64,11 @@ def removeWhitespace(string):
 
 pos = -1
 
-for line in code.split("\n"):
-    #print(line)
+for line in code.split("\n"): # loop to find out where the labels refer to
     words = removeWhitespace(line).lower().split(" ")
     
     if(words[0] == "var"):
         pos = pos + 1; outputasm.append(line)
-        #varss.append([words[1], len(output) - 1])
     if(words[0] == "array"):
         pos = pos + int(words[1])
         for sdfhj in range(int(words[1])):
@@ -155,8 +173,7 @@ for line in code.split("\n"):
         pos = pos + 1; outputasm.append(line)
         pos = pos + 1; outputasm.append(line)
 
-for line in code.split("\n"):
-    #print(line)
+for line in code.split("\n"): # the actual assembling!
     words = removeWhitespace(line).lower().split(" ")
     
     if(words[0] == "var"):
@@ -169,9 +186,6 @@ for line in code.split("\n"):
     if(words[0] == "array"):
         for i in range(int(words[1])):
             output.append(0)
-        #varss.append([words[1], len(output) - 1])
-    #if(words[0] == "label"):
-    #    labels.append([words[1], len(output)])
 
     if(words[0] == "nop"):
         output.append(int("0x20", 16))
@@ -284,4 +298,13 @@ for line in code.split("\n"):
     
     
 
-print(output)
+#print(output)
+
+with open(outfile, 'wb') as file:
+
+    file.write(bytes(output))
+
+    #file.close()
+
+with open(debug, "wb")as file:
+    pickle.dump(outputasm, file)

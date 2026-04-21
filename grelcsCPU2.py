@@ -1,15 +1,39 @@
 import time
-import grelcsCPU2assembler# import *
+import sys
+import pickle
 
-memory = grelcsCPU2assembler.output#[0, 7, 0, 0, 14, 0, 1, 0, 1, 0, 0, 0, 70, 1, 3, 6, 8, 10, 3, 7, 9, 11, 3, 0, 0, 0, 2, 0, 9, 12, 3, 12, 13, 12, 3, 0, 0, 0, 2, 0, 3, 12, 13, 12, 3, 0, 0, 0, 2, 0, 1, 8, 6, 1, 9, 7, 1, 10, 8, 1, 11, 9, 7, 0, 0, 14, 0, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+filepath = "mem.bin"
+debugpath = "debug.dat"
+
+try:
+    filepath = sys.argv[1]
+except IndexError:
+    print("no input file specified!!!!!!!!!!!!!!!!!!!!!")
+
+try:
+    debugpath = sys.argv[2]
+except IndexError:
+    print("no debug file specified, you may not be able to use ASM debug :(")    
+
+file = open(filepath, 'rb')
+
+memory = bytearray(file.read())
+file.close()
 
 word = 256
 
 debug = False
 asmDebug = False
 
-#debug = True
-#asmDebug = True
+try: # check for debug
+    if("--asmdebug" in sys.argv):
+        asmDebug = True
+        with open(debugpath, "rb") as file2:
+            outputasm = pickle.load(file2)
+    if("--debug" in sys.argv):
+        debug = True
+except IndexError:
+    pass
 
 def xor(a, b):
     return (a and not b) or (not a and b)
@@ -21,9 +45,11 @@ def interrupt(value):
     global addr
     global overflow
     if(value == 0):
-        print(a, chr(a))
+        print(chr(a)) # output ascii
     elif(value == 1):
-        a = ord(input())
+        a = ord(input()) # input ascii
+    elif(value == 2):
+        print(a) # output a number!
 
 pc = 0
 overflow = 0
@@ -36,7 +62,7 @@ while True:
     if(debug):
         print("    ", pc, inst)
     if(asmDebug):
-        print(grelcsCPU2assembler.outputasm[pc])
+        print(outputasm[pc])
 
     if(inst == int("0x20", 16)):
         if(debug):
