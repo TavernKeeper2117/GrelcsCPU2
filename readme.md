@@ -12,7 +12,7 @@ python3 grelcsCPU2assembler.py assembly-path.asm output-path.bin debug-path.dat
 
 # How to use the CPU
 
-python3 grelcsCPU.py input-path.bin
+python3 grelcsCPU2.py input-path.bin
 
 optionally:
 
